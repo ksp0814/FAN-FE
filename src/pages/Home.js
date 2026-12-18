@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import CompanyImg from '../assets/company.jpeg';
+import CompanyImgSmall from '../assets/company-1200.jpg';
+import CompanyImgLarge from '../assets/company-2400.jpg';
 import './Home.css';
 
 const Home = () => {
@@ -8,7 +9,9 @@ const Home = () => {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <img
-          src={CompanyImg}
+          src={CompanyImgLarge}
+          srcSet={`${CompanyImgSmall} 1200w, ${CompanyImgLarge} 2400w`}
+          sizes="100vw"
           alt="경일이엔지 사업장 전경"
           className="hero__image"
           fetchPriority="high"

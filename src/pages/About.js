@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './About.css';
-import CompanyImg from '../assets/company.jpeg';
+import CompanyImgSmall from '../assets/company-1200.jpg';
+import CompanyImgLarge from '../assets/company-2400.jpg';
 
 const About = () => {
   return (
@@ -14,7 +15,13 @@ const About = () => {
 
       <section className="about-overview" aria-labelledby="about-overview-title">
         <div className="about-overview__image-wrap">
-          <img src={CompanyImg} alt="경일이엔지 사업장 건물" className="about-overview__image" />
+          <img
+            src={CompanyImgSmall}
+            srcSet={`${CompanyImgSmall} 1200w, ${CompanyImgLarge} 2400w`}
+            sizes="(max-width: 768px) calc(100vw - 36px), 600px"
+            alt="경일이엔지 사업장 건물"
+            className="about-overview__image"
+          />
           <span className="about-overview__image-label">GYEONGIL ENG</span>
         </div>
         <div className="about-overview__body">
